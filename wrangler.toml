@@ -1,0 +1,22 @@
+# Cloudflare Worker: arquivos estáticos em ./public + API em src/worker.js + banco D1.
+# Deploy: npx wrangler deploy (o Workers Builds faz isso sozinho a cada push na main).
+name = "amigo-secreto"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+routes = [
+  { pattern = "amigo-secreto.fabricioguimaraes.com.br", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "amigo-secreto"
+database_id = "a6452721-7b55-49b6-b761-4469f941a8f1"
+
+[observability]
+enabled = true

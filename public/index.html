@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amigo Secreto da Família · Natal 2026</title>
+  <meta name="description" content="Entre no sorteio do amigo secreto da família e descubra quem você tirou.">
+  <meta name="theme-color" content="#07131f">
+  <meta property="og:title" content="Amigo Secreto da Família 🎁">
+  <meta property="og:description" content="Entre no sorteio de Natal e descubra quem você tirou.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="neve" aria-hidden="true"></canvas>
+  <canvas id="fogos" aria-hidden="true"></canvas>
+
+  <div class="luzes" aria-hidden="true"></div>
+
+  <main class="pagina">
+    <header class="hero">
+      <p class="kicker">Natal 2026 <span class="ponto">✦</span> Ano Novo 2027</p>
+      <h1><span class="titulo-1">Amigo</span> <em class="titulo-2">Secreto</em></h1>
+      <p class="subtitulo">da Família</p>
+      <div class="contagem" id="contagem"></div>
+    </header>
+
+    <div class="aviso" id="aviso" hidden></div>
+
+    <section class="como" aria-labelledby="como-titulo">
+      <h2 id="como-titulo">Como funciona</h2>
+      <ol class="passos">
+        <li>
+          <span class="num">1</span>
+          <div>
+            <b>Faça seu cadastro</b>
+            <p>Toque em <span class="tag">Quero participar</span>. Escreva seu nome, invente <b>4 números</b> (é a sua senha) e escreva 3 presentes que você gostaria de ganhar. Depois toque no botão vermelho.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div>
+            <b>Espere o sorteio</b>
+            <p>Quando todos tiverem se cadastrado, o Fabrício faz o sorteio e avisa no grupo da família no WhatsApp.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div>
+            <b>Descubra quem você tirou</b>
+            <p>Abra este mesmo site, toque em <span class="tag">Já participo</span>, escolha seu nome, digite seus 4 números e toque no presente para abrir.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="dica">📝 <b>Anote seus 4 números num papel.</b> Se esquecer, é só falar com o Fabrício que ele cria outros.</p>
+    </section>
+
+    <section class="cartao" aria-live="polite">
+      <div class="abas" role="tablist">
+        <button class="aba ativa" role="tab" aria-selected="true" data-aba="participar">Quero participar</button>
+        <button class="aba" role="tab" aria-selected="false" data-aba="entrar">Já participo</button>
+      </div>
+
+      <!-- Cadastro -->
+      <div class="painel" id="painel-participar">
+        <form id="form-cadastro" novalidate>
+          <label><span class="etapa">1</span> Seu nome
+            <small>Do jeito que a família te chama.</small>
+            <input name="nome" autocomplete="given-name" maxlength="40" placeholder="Ex.: Tia Cida" required>
+          </label>
+          <label><span class="etapa">2</span> Invente 4 números
+            <small>Essa é a sua senha. Anote num papel!</small>
+            <input name="pin" class="pin" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="0000" required>
+          </label>
+          <fieldset>
+            <legend><span class="etapa">3</span> O que você gostaria de ganhar?
+              <small>Escreva 3 ideias. Quem tirar você vai ver.</small>
+            </legend>
+            <input name="s1" maxlength="120" placeholder="Ideia 1 (ex.: livro de receitas)">
+            <input name="s2" maxlength="120" placeholder="Ideia 2 (ex.: chinelo nº 38)">
+            <input name="s3" maxlength="120" placeholder="Ideia 3 (ex.: chocolate)">
+          </fieldset>
+          <p class="erro" role="alert"></p>
+          <button class="botao" type="submit">Pronto, quero participar 🎄</button>
+        </form>
+        <div class="fechado" id="cadastro-fechado" hidden>
+          <p class="grande">🔔 As inscrições fecharam!</p>
+          <p>O sorteio já foi feito. Se você se cadastrou, toque em <b>Já participo</b> para descobrir quem tirou.</p>
+        </div>
+      </div>
+
+      <!-- Login -->
+      <div class="painel" id="painel-entrar" hidden>
+        <form id="form-entrar" novalidate>
+          <label><span class="etapa">1</span> Quem é você?
+            <small>Toque na caixa abaixo e escolha seu nome na lista.</small>
+            <select name="nome" required><option value="">Toque aqui para escolher</option></select>
+          </label>
+          <label><span class="etapa">2</span> Seus 4 números
+            <small>Os mesmos que você inventou no cadastro.</small>
+            <input name="pin" class="pin" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="0000" required>
+          </label>
+          <p class="erro" role="alert"></p>
+          <button class="botao" type="submit">Entrar 🎁</button>
+        </form>
+      </div>
+
+      <!-- Depois de entrar, antes do sorteio -->
+      <div class="painel" id="painel-aguardando" hidden>
+        <p class="grande">Tudo certo, <span data-nome></span>! ✨<br>Você está no sorteio.</p>
+        <div class="lembrete" id="lembrete-pin" hidden>
+          Seus 4 números são
+          <strong id="pin-mostrado"></strong>
+          Anote num papel para não esquecer.
+        </div>
+        <p class="explica">Agora é só esperar. Quando o Fabrício fizer o sorteio, ele avisa no grupo da família. Aí você volta aqui, toca em <span class="tag">Já participo</span> e descobre quem tirou.</p>
+        <p class="explica">Quer mudar suas ideias de presente? Pode mudar aqui embaixo:</p>
+        <form id="form-sugestoes" novalidate>
+          <fieldset>
+            <legend>Suas sugestões de presente</legend>
+            <input name="s1" maxlength="120" placeholder="1.">
+            <input name="s2" maxlength="120" placeholder="2.">
+            <input name="s3" maxlength="120" placeholder="3.">
+          </fieldset>
+          <p class="erro" role="alert"></p>
+          <p class="ok" role="status"></p>
+          <button class="botao secundario" type="submit">Salvar sugestões</button>
+        </form>
+        <button class="link" data-sair>Não sou eu · sair</button>
+      </div>
+
+      <!-- Revelação -->
+      <div class="painel" id="painel-revelar" hidden>
+        <p class="grande centro">O sorteio foi feito, <span data-nome></span>!</p>
+        <p class="explica centro" id="toque-abrir">👇 Toque no presente para abrir 👇</p>
+        <button class="presente" id="presente" aria-label="Abrir o presente e ver quem você tirou">
+          <span class="laco" aria-hidden="true"></span>
+          <span class="tampa" aria-hidden="true"></span>
+          <span class="caixa" aria-hidden="true"></span>
+        </button>
+        <div class="resultado" id="resultado" hidden>
+          <p class="kicker">Você tirou</p>
+          <p class="amigo" id="amigo-nome"></p>
+          <div class="ideias" id="amigo-ideias"></div>
+          <p class="psiu">🤫 Psiu! Não conta pra ninguém.</p>
+        </div>
+        <button class="link" data-sair>Sair</button>
+      </div>
+    </section>
+
+    <section class="lista">
+      <h2>Quem já está no sorteio <span class="contador" id="contador">0</span></h2>
+      <ul class="nomes" id="nomes"></ul>
+    </section>
+
+    <footer class="rodape">
+      <p>Feliz Natal e um 2027 cheio de coisas boas ✦</p>
+      <a href="/admin">Área do organizador</a>
+    </footer>
+  </main>
+
+  <script src="/efeitos.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
