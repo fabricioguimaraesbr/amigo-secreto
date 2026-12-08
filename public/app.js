@@ -35,6 +35,7 @@
     for (const p of paineis) $(`#painel-${p}`).hidden = p !== nome;
     const emAbas = nome === 'participar' || nome === 'entrar';
     $('.abas').hidden = !emAbas;
+    $('#bloco-ideias').hidden = emAbas;
     $$('.aba').forEach((b) => {
       const ativa = b.dataset.aba === nome;
       b.classList.toggle('ativa', ativa);
@@ -87,7 +88,7 @@
 
     const aviso = $('#aviso');
     aviso.hidden = !status.sorteado;
-    aviso.textContent = '🎉 O sorteio já foi feito! Toque em "Já participo" para descobrir quem você tirou.';
+    aviso.textContent = '🎉 O sorteio já foi feito! Toque em "Já participo" para descobrir quem você tirou e completar suas ideias de presente.';
     $('#form-cadastro').hidden = status.sorteado;
     $('#cadastro-fechado').hidden = !status.sorteado;
   }
@@ -109,6 +110,15 @@
 
   function abrirResultado(dados, pinNovo) {
     escreverNome(dados.nome);
+    preencherSugestoes(dados.sugestoes || []);
+    $('#form-sugestoes .ok').textContent = '';
+    $('#form-sugestoes .erro').textContent = '';
+    const faltam = (dados.sugestoes || []).filter(Boolean).length < 3;
+    $('#ideias-explica').textContent = dados.sorteado
+      ? (faltam
+          ? 'Faltou alguma ideia? Ainda dá tempo de completar. Escreva aqui embaixo e toque em "Salvar minhas ideias". Quem tirou você vai ver.'
+          : 'Quer mudar alguma ideia? Ainda dá tempo. Quem tirou você vai ver a versão nova.')
+      : 'Quer mudar ou completar suas ideias? Escreva aqui embaixo e toque em "Salvar minhas ideias".';
     if (dados.sorteado && dados.amigo) {
       $('#presente').classList.remove('aberto');
       $('#presente').hidden = false;
@@ -130,7 +140,6 @@
       }
       mostrar('revelar');
     } else {
-      preencherSugestoes(dados.sugestoes || []);
       $('#lembrete-pin').hidden = !pinNovo;
       $('#pin-mostrado').textContent = pinNovo || '';
       mostrar('aguardando');
@@ -211,7 +220,7 @@
     ocupado(f, true, 'Salvando…');
     try {
       await api('/api/sugestoes', { ...sessao, sugestoes });
-      $('.ok', f).textContent = '✅ Ideias salvas!';
+      $('.ok', f).textContent = '✅ Pronto, suas ideias foram salvas!';
     } catch (e) {
       definirErro(f, e.message);
     } finally {

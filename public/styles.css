@@ -268,3 +268,8 @@ input:focus, select:focus { border-color: var(--ouro); box-shadow: 0 0 0 3px rgb
   background: rgba(242, 196, 109, 0.14); border: 1px dashed var(--ouro);
 }
 .lembrete strong { display: block; margin: 4px 0; font-size: 2.2rem; letter-spacing: 0.3em; color: var(--ouro-2); }
+
+/* ---------- ideias da própria pessoa ---------- */
+.bloco-ideias { margin-top: 22px; padding-top: 20px; border-top: 1px dashed var(--borda); }
+.grande.pequeno { font-size: 1.2rem; margin-top: 0; }
+.mudam { margin: 12px 0 0; font-size: 0.9rem; }

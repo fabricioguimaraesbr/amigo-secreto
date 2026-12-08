@@ -16,7 +16,7 @@ Detalhes:
 - **Nem o organizador vê os pares.** O admin mostra só quem se inscreveu.
 - O PIN é guardado com hash (PBKDF2). Depois de 8 erros a pessoa fica bloqueada, e o organizador cria um PIN novo pelo admin.
 - O celular lembra quem entrou, então quem volta no mesmo aparelho já cai direto na sua tela.
-- Antes do sorteio, cada um pode mudar as próprias ideias de presente.
+- Cada um pode completar ou mudar as próprias ideias de presente a qualquer momento, inclusive depois do sorteio. Quem tirou a pessoa vê a versão nova ao entrar de novo.
 - No admin dá para remover alguém (antes do sorteio), criar PIN novo e desfazer o sorteio para refazer.
 
 ## Estrutura

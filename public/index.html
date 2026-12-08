@@ -51,7 +51,7 @@
           <span class="num">3</span>
           <div>
             <b>Descubra quem você tirou</b>
-            <p>Abra este mesmo site, toque em <span class="tag">Já participo</span>, escolha seu nome, digite seus 4 números e toque no presente para abrir.</p>
+            <p>Abra este mesmo site, toque em <span class="tag">Já participo</span>, escolha seu nome, digite seus 4 números e toque no presente para abrir. Ali embaixo você também pode completar as suas ideias de presente.</p>
           </div>
         </li>
       </ol>
@@ -117,19 +117,6 @@
           Anote num papel para não esquecer.
         </div>
         <p class="explica">Agora é só esperar. Quando o Fabrício fizer o sorteio, ele avisa no grupo da família. Aí você volta aqui, toca em <span class="tag">Já participo</span> e descobre quem tirou.</p>
-        <p class="explica">Quer mudar suas ideias de presente? Pode mudar aqui embaixo:</p>
-        <form id="form-sugestoes" novalidate>
-          <fieldset>
-            <legend>Suas sugestões de presente</legend>
-            <input name="s1" maxlength="120" placeholder="1.">
-            <input name="s2" maxlength="120" placeholder="2.">
-            <input name="s3" maxlength="120" placeholder="3.">
-          </fieldset>
-          <p class="erro" role="alert"></p>
-          <p class="ok" role="status"></p>
-          <button class="botao secundario" type="submit">Salvar sugestões</button>
-        </form>
-        <button class="link" data-sair>Não sou eu · sair</button>
       </div>
 
       <!-- Revelação -->
@@ -146,8 +133,23 @@
           <p class="amigo" id="amigo-nome"></p>
           <div class="ideias" id="amigo-ideias"></div>
           <p class="psiu">🤫 Psiu! Não conta pra ninguém.</p>
+          <p class="explica centro mudam">As ideias de presente podem ser atualizadas até a troca. Dê uma olhada aqui de novo mais perto da data.</p>
         </div>
-        <button class="link" data-sair>Sair</button>
+      </div>
+
+      <!-- Ideias de presente da própria pessoa (antes e depois do sorteio) -->
+      <div class="bloco-ideias" id="bloco-ideias" hidden>
+        <p class="grande pequeno" id="ideias-titulo">Suas ideias de presente</p>
+        <p class="explica" id="ideias-explica"></p>
+        <form id="form-sugestoes" novalidate>
+          <input name="s1" maxlength="120" placeholder="Ideia 1 (ex.: livro de receitas)" aria-label="Ideia de presente 1">
+          <input name="s2" maxlength="120" placeholder="Ideia 2 (ex.: chinelo nº 38)" aria-label="Ideia de presente 2">
+          <input name="s3" maxlength="120" placeholder="Ideia 3 (ex.: chocolate)" aria-label="Ideia de presente 3">
+          <p class="erro" role="alert"></p>
+          <p class="ok" role="status"></p>
+          <button class="botao secundario" type="submit">Salvar minhas ideias</button>
+        </form>
+        <button class="link" data-sair>Não sou eu · sair</button>
       </div>
     </section>
 
